@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18233b">
+<title>Visitor Photo Slideshow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><span class="logo">V</span><strong>Visitor Moments</strong></div>
+  <nav><button class="nav-btn active" data-view="upload">Upload</button><button class="nav-btn" data-view="display">Slideshow</button></nav>
+</header>
+<main>
+  <section id="uploadView" class="panel">
+    <p class="eyebrow">WELCOME</p><h1>Share a moment.<br><span>See it on the screen.</span></h1>
+    <p class="muted">Add your name and photos. Approved photos appear in the slideshow on this device.</p>
+    <form id="uploadForm">
+      <label for="visitorName">Your name</label>
+      <input id="visitorName" maxlength="60" placeholder="Enter your name" required>
+      <label for="photos">Choose photos</label>
+      <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>
+      <p class="hint">JPG, PNG, WEBP or GIF · Maximum 5 MB per photo · Up to 10 photos at a time</p>
+      <label class="consent"><input id="consent" type="checkbox" required> I confirm I have permission to share these photos and agree they may be shown publicly in the slideshow.</label>
+      <button class="primary" type="submit">Upload photos</button>
+      <p id="status" class="status" role="status"></p>
+    </form>
+    <div class="visitor-box"><strong>Returning visitor?</strong><p class="muted small">Use the same name on this device. Your previous photos will remain available here.</p><p id="visitorCode" class="code"></p></div>
+  </section>
+  <section id="displayView" class="panel hidden">
+    <div class="display-head"><div><p class="eyebrow">LIVE DISPLAY</p><h1>Visitor slideshow</h1></div><button id="clearBtn" class="secondary">Clear all photos</button></div>
+    <div id="stage" class="stage"><div class="empty"><div class="camera">▣</div><h2>No photos yet</h2><p>Upload photos to start the slideshow.</p></div></div>
+    <div class="controls"><button id="prevBtn" class="secondary">← Previous</button><span id="counter">0 / 0</span><button id="nextBtn" class="secondary">Next →</button><button id="playBtn" class="primary compact">Play</button></div>
+    <p class="hint center">Photos change automatically every 5 seconds while playing.</p>
+  </section>
+</main>
+<footer>Visitor Moments · Assignment 1</footer>
+<script src="app.js"></script>
+</body></html>
